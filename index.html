@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春节倒计时</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #8B0000, #660000);
+            color: #FFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #FFEBCD;
+        }
+        
+        .year-display {
+            display: inline-block;
+            background-color: #FFD700;
+            color: #8B0000;
+            font-size: 2.2rem;
+            font-weight: bold;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            border: 2px solid #FFD700;
+        }
+        
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #FFD700;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(145deg, #9c0000, #7a0000);
+            border-radius: 15px;
+            padding: 25px 15px;
+            min-width: 180px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border: 2px solid #FFD700;
+            transition: transform 0.3s;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .countdown-value {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            line-height: 1;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+        
+        .countdown-label {
+            font-size: 1.5rem;
+            color: #FFEBCD;
+            letter-spacing: 1px;
+        }
+        
+        .next-year-info {
+            margin-top: 40px;
+            font-size: 1.4rem;
+            color: #FFD700;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid #FFD700;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        /* 春节装饰元素 */
+        .lantern {
+            position: absolute;
+            font-size: 3rem;
+            color: #FF4500;
+            z-index: 5;
+            animation: swing 3s infinite ease-in-out;
+        }
+        
+        .lantern:nth-child(1) {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .lantern:nth-child(2) {
+            top: 15%;
+            right: 8%;
+        }
+        
+        .lantern:nth-child(3) {
+            bottom: 20%;
+            left: 7%;
+        }
+        
+        .lantern:nth-child(4) {
+            bottom: 15%;
+            right: 5%;
+        }
+        
+        .fu-character {
+            position: absolute;
+            font-size: 5rem;
+            color: #FFD700;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        
+        .fu-character:nth-child(5) {
+            top: 20%;
+            left: 20%;
+            transform: rotate(15deg);
+        }
+        
+        .fu-character:nth-child(6) {
+            bottom: 30%;
+            right: 20%;
+            transform: rotate(-15deg);
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            color: #FFEBCD;
+            font-style: italic;
+            line-height: 1.5;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .precision-note {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            color: #FFD700;
+            font-style: italic;
+        }
+        
+        .update-status {
+            font-size: 1rem;
+            margin-top: 10px;
+            color: #FFEBCD;
+            opacity: 0.8;
+        }
+        
+        .update-status span {
+            color: #FFD700;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            color: #FFD700;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .countdown-item {
+                min-width: 150px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 3.5rem;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 120px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .year-display {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .countdown-item {
+                min-width: calc(50% - 20px);
+            }
+            
+            .lantern {
+                font-size: 2rem;
+            }
+            
+            .fu-character {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 春节装饰元素 -->
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="fu-character">福</div>
+    <div class="fu-character">福</div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> 春节倒计时</h1>
+            <p class="subtitle">喜迎新春，阖家欢乐</p>
+            <div class="year-display" id="currentYear">正在计算...</div>
+        </header>
+        
+        <main>
+            <div class="countdown-container">
+                <h2 class="countdown-title" id="countdownTitle">距离春节还有</h2>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">天</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">小时</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">分钟</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">秒</div>
+                    </div>
+                </div>
+                
+                <!-- <p class="precision-note" id="precisionNote">倒计时精确到春节当天00:00:00</p> -->
+                <!-- <p class="update-status">更新时间: <span id="lastUpdateTime">正在更新...</span></p> -->
+                
+                <div class="next-year-info" id="nextYearInfo">
+                    正在获取春节信息...
+                </div>
+            </div>
+            
+            <p class="message" id="dynamicMessage">
+                春节是中华民族最隆重的传统佳节，象征着团圆、和谐与希望。
+            </p>
+        </main>
+        
+        <footer>
+            <p>春节倒计时 © <span id="currentFooterYear">2026</span> | 七一</p>
+            <p id="currentDateTime">当前时间：</p>
+            <p id="updateInfo"> <span id="lastUpdated"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        // 春节日期数据库 (2024-2050年)
+        const springFestivalDates = {
+            2024: "2024-02-10T00:00:00+08:00", // 农历正月初一 0点
+            2025: "2025-01-29T00:00:00+08:00", // 农历正月初一 0点
+            2026: "2026-02-17T00:00:00+08:00", // 农历正月初一 0点
+            2027: "2027-02-06T00:00:00+08:00", // 农历正月初一 0点
+            2028: "2028-01-26T00:00:00+08:00", // 农历正月初一 0点
+            2029: "2029-02-13T00:00:00+08:00", // 农历正月初一 0点
+            2030: "2030-02-03T00:00:00+08:00", // 农历正月初一 0点
+            2031: "2031-01-23T00:00:00+08:00", // 农历正月初一 0点
+            2032: "2032-02-11T00:00:00+08:00", // 农历正月初一 0点
+            2033: "2033-01-31T00:00:00+08:00", // 农历正月初一 0点
+            2034: "2034-02-19T00:00:00+08:00", // 农历正月初一 0点
+            2035: "2035-02-08T00:00:00+08:00", // 农历正月初一 0点
+            2036: "2036-01-28T00:00:00+08:00", // 农历正月初一 0点
+            2037: "2037-02-15T00:00:00+08:00", // 农历正月初一 0点
+            2038: "2038-02-04T00:00:00+08:00", // 农历正月初一 0点
+            2039: "2039-01-24T00:00:00+08:00", // 农历正月初一 0点
+            2040: "2040-02-12T00:00:00+08:00", // 农历正月初一 0点
+            2041: "2041-02-01T00:00:00+08:00", // 农历正月初一 0点
+            2042: "2042-01-22T00:00:00+08:00", // 农历正月初一 0点
+            2043: "2043-02-10T00:00:00+08:00", // 农历正月初一 0点
+            2044: "2044-01-30T00:00:00+08:00", // 农历正月初一 0点
+            2045: "2045-02-17T00:00:00+08:00", // 农历正月初一 0点
+            2046: "2046-02-06T00:00:00+08:00", // 农历正月初一 0点
+            2047: "2047-01-26T00:00:00+08:00", // 农历正月初一 0点
+            2048: "2048-02-14T00:00:00+08:00", // 农历正月初一 0点
+            2049: "2049-02-02T00:00:00+08:00", // 农历正月初一 0点
+            2050: "2050-01-23T00:00:00+08:00"  // 农历正月初一 0点
+        };
+        
+        // 农历年份对应表 (干支纪年)
+        const lunarYears = {
+              2024: "农历甲辰年",
+                2025: "农历乙巳年",
+                2026: "农历丙午年",
+                2027: "农历丁未年",
+                2028: "农历戊申年",
+                2029: "农历己酉年",
+                2030: "农历庚戌年",
+                2031: "农历辛亥年",
+                2032: "农历壬子年",
+                2033: "农历癸丑年",
+                2034: "农历甲寅年",
+                2035: "农历乙卯年",
+                2036: "农历丙辰年",
+                2037: "农历丁巳年",
+                2038: "农历戊午年",
+                2039: "农历己未年",
+                2040: "农历庚申年",
+                2041: "农历辛酉年",
+                2042: "农历壬戌年",
+                2043: "农历癸亥年",
+                2044: "农历甲子年",
+                2045: "农历乙丑年",
+                2046: "农历丙寅年",
+                2047: "农历丁卯年",
+                2048: "农历戊辰年",
+                2049: "农历己巳年",
+                2050: "农历庚午年"
+        };
+        
+        // 生肖对应表
+        const zodiacAnimals = {
+            2024: "🐲 龙年", 2025: "🐍 蛇年", 2026: "🐎 马年", 2027: "🐑 羊年",
+            2028: "🐒 猴年", 2029: "🐓 鸡年", 2030: "🐕 狗年", 2031: "🐖 猪年",
+            2032: "🐀 鼠年", 2033: "🐂 牛年", 2034: "🐅 虎年", 2035: "🐇 兔年",
+            2036: "🐲 龙年", 2037: "🐍 蛇年", 2038: "🐎 马年", 2039: "🐑 羊年",
+            2040: "🐒 猴年", 2041: "🐓 鸡年", 2042: "🐕 狗年", 2043: "🐖 猪年",
+            2044: "🐀 鼠年", 2045: "🐂 牛年", 2046: "🐅 虎年", 2047: "🐇 兔年",
+            2048: "🐲 龙年", 2049: "🐍 蛇年", 2050: "🐎 马年"
+        };
+        
+        // 全局变量存储倒计时间隔
+        let countdownInterval = null;
+        // let lastUpdateTime = null;
+        
+        // 获取下一个春节日期
+        function getNextSpringFestival() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            // 首先检查今年的春节是否还没过
+            if (springFestivalDates[currentYear]) {
+                const thisYearFestival = new Date(springFestivalDates[currentYear]);
+                // 如果今年的春节还没过
+                if (thisYearFestival > now) {
+                    return {
+                        date: thisYearFestival,
+                        year: currentYear,
+                        lunarYear: lunarYears[currentYear] || `农历${currentYear}年`,
+                        zodiac: zodiacAnimals[currentYear] || ""
+                    };
+                }
+            }
+            
+            // 如果今年的春节已经过了，或者没有今年的数据，就找下一年的春节
+            for (let year = currentYear + 1; year <= 2050; year++) {
+                if (springFestivalDates[year]) {
+                    return {
+                        date: new Date(springFestivalDates[year]),
+                        year: year,
+                        lunarYear: lunarYears[year] || `农历${year}年`,
+                        zodiac: zodiacAnimals[year] || ""
+                    };
+                }
+            }
+            
+            // 如果找不到未来的春节，返回默认值（当前年份+1）
+            const defaultYear = currentYear + 1;
+            return {
+                date: new Date(defaultYear, 1, 1, 0, 0, 0), // 2月1日作为默认
+                year: defaultYear,
+                lunarYear: `农历${defaultYear}年`,
+                zodiac: ""
+            };
+        }
+        
+        // 格式化日期
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            return `${year}年${month}月${day}日`;
+        }
+        
+        // 更新倒计时函数 - 每秒执行一次
+        function updateCountdown() {
+            try {
+                const now = new Date();
+                const nextFestival = getNextSpringFestival();
+                const timeDiff = nextFestival.date - now;
+                
+                // 更新最后更新时间
+                // lastUpdateTime = now;
+                // const updateTimeStr = now.toLocaleTimeString('zh-CN', {hour12: false});
+                // document.getElementById('lastUpdateTime').textContent = updateTimeStr;
+                // document.getElementById('lastUpdated').textContent = updateTimeStr;
+                
+                // 更新显示内容
+                updateDisplay(timeDiff, nextFestival, now);
+                
+                // 如果春节已经到来，显示庆祝信息
+                if (timeDiff <= 0) {
+                    handleFestivalArrival(nextFestival);
+                }
+                
+                // 检查是否需要切换到下一年的春节（如果刚过完春节）
+                checkYearTransition(now, nextFestival);
+            } catch (error) {
+                console.error("更新倒计时时出错:", error);
+            }
+        }
+        
+        // 更新显示内容
+        function updateDisplay(timeDiff, nextFestival, now) {
+            // 计算天、小时、分钟和秒
+            const totalSeconds = Math.max(0, Math.floor(timeDiff / 1000));
+            const days = Math.floor(totalSeconds / (3600 * 24));
+            const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            
+            // 获取DOM元素
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            
+            // 更新倒计时显示，添加动画效果
+            updateWithAnimation(daysEl, days);
+            updateWithAnimation(hoursEl, hours);
+            updateWithAnimation(minutesEl, minutes);
+            updateWithAnimation(secondsEl, seconds);
+            
+            // 更新当前时间显示
+            const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+            const currentDateTime = `${now.getFullYear()}年${(now.getMonth()+1).toString().padStart(2, '0')}月${now.getDate().toString().padStart(2, '0')}日 ${weekdays[now.getDay()]} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+            document.getElementById('currentDateTime').textContent = `当前时间：${currentDateTime}`;
+            
+            // 更新年份显示
+            document.getElementById('currentYear').innerHTML = `${nextFestival.year}年春节 ${nextFestival.zodiac}`;
+            document.getElementById('currentFooterYear').textContent = now.getFullYear();
+            
+            // 更新春节信息
+            const festivalDateStr = formatDate(nextFestival.date);
+            document.getElementById('nextYearInfo').innerHTML = 
+                `下一个春节：<strong>${festivalDateStr}</strong> (${nextFestival.lunarYear}) ${nextFestival.zodiac}`;
+            
+            // // 更新精确度说明
+            // document.getElementById('precisionNote').textContent = 
+            //     `倒计时精确到${nextFestival.year}年${nextFestival.date.getMonth()+1}月${nextFestival.date.getDate()}日00:00:00`;
+            
+            // 动态更新祝福语
+            updateMessage(days, hours, nextFestival);
+        }
+        
+        // 带动画效果的更新
+        function updateWithAnimation(element, newValue) {
+            const oldValue = parseInt(element.textContent) || 0;
+            const newValueStr = newValue.toString().padStart(2, '0');
+            
+            // 如果值改变了，添加动画效果
+            if (element.textContent !== newValueStr) {
+                element.style.transform = 'scale(1.1)';
+                element.style.color = '#FF4500';
+                
+                setTimeout(() => {
+                    element.textContent = newValueStr;
+                    element.style.transform = 'scale(1)';
+                    element.style.color = '#FFD700';
+                }, 150);
+            } else {
+                element.textContent = newValueStr;
+            }
+        }
+        
+        // 检查是否需要年份切换
+        function checkYearTransition(now, currentFestival) {
+            const currentYear = now.getFullYear();
+            if (currentFestival.year < currentYear) {
+                console.log("检测到年份不一致，重新计算春节日期");
+            }
+        }
+        
+        // 春节到来时的处理
+        function handleFestivalArrival(festival) {
+            document.getElementById('countdownTitle').innerHTML = `<span style="color:#FF4500; font-size:2.5rem;">🎉 春节快乐！ 🎉</span>`;
+            document.getElementById('nextYearInfo').innerHTML = `<span style="color:#FF4500;">🎊 ${festival.lunarYear}新年快乐！ 🎊</span>`;
+            
+            // 更新所有倒计时值为00
+            document.querySelectorAll('.countdown-value').forEach(el => {
+                el.textContent = '00';
+                el.style.color = '#FF4500';
+            });
+            
+            // 创建更多烟花效果
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFirework(), i * 150);
+            }
+        }
+        
+        // 动态更新祝福语
+        function updateMessage(days, hours, nextFestival) {
+            const messageElement = document.getElementById('dynamicMessage');
+            let message = "";
+            const currentYear = new Date().getFullYear();
+            const isNextYear = nextFestival.year > currentYear;
+            const yearText = isNextYear ? `明年(${nextFestival.year}年)` : "今年";
+            
+            if (days > 100) {
+                message = `距离${yearText}春节还有${days}天，春节的脚步还远，但心中的期盼已开始萌芽。让我们珍惜每一天，为新年做好准备！`;
+            } else if (days > 60) {
+                message = `${yearText}春节越来越近了！还有${days}天，开始准备年货，打扫房间，迎接${nextFestival.lunarYear.split(' ')[0]}的到来吧！`;
+            } else if (days > 30) {
+                message = `只剩${days}天就到${yearText}春节了！${nextFestival.lunarYear}即将到来，您准备好回家了吗？`;
+            } else if (days > 14) {
+                message = `${yearText}春节就在${days}天后！家家户户即将开始贴春联、挂灯笼，到处洋溢着喜庆的气氛。`;
+            } else if (days > 7) {
+                message = `只剩${days}天了！${nextFestival.lunarYear}的脚步越来越近，团圆的日子即将到来。`;
+            } else if (days > 3) {
+                message = `还有${days}天就是${yearText}春节了！${nextFestival.lunarYear}即将开始，家人团聚，共度美好时光。`;
+            } else if (days > 1) {
+                message = `后天就是${yearText}春节了！准备年夜饭，等待${nextFestival.lunarYear}的钟声敲响。`;
+            } else if (days === 1) {
+                message = `明天就是${yearText}除夕！准备年夜饭，等待${nextFestival.lunarYear}的钟声敲响。`;
+            } else if (days === 0 && hours > 12) {
+                message = "今天是除夕！准备年夜饭，等待新年的钟声敲响。";
+            } else if (days === 0 && hours > 6) {
+                message = "新年即将到来！家家户户灯火通明，共迎新春。";
+            } else if (days === 0 && hours > 0) {
+                message = "新年倒计时最后几小时！准备迎接新春的第一缕阳光。";
+            } else if (days === 0 && hours <= 0) {
+                message = `${nextFestival.lunarYear}新年快乐！爆竹声中一岁除，春风送暖入屠苏。`;
+            } else {
+                message = `春节是中华民族最隆重的传统佳节，${nextFestival.lunarYear}即将到来，象征着团圆、和谐与希望。`;
+            }
+            
+            messageElement.textContent = message;
+        }
+        
+        // 创建烟花效果
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            // 随机位置
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // 随机颜色
+            const colors = ['#FFD700', '#FF4500', '#FF1493', '#00FF7F', '#1E90FF'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            firework.style.backgroundColor = color;
+            
+            document.body.appendChild(firework);
+            
+            // 烟花爆炸效果
+            const size = 5 + Math.random() * 15;
+            firework.style.width = `${size}px`;
+            firework.style.height = `${size}px`;
+            firework.style.boxShadow = `0 0 15px 8px ${color}`;
+            
+            // 烟花上升效果
+            let posY = y;
+            const riseInterval = setInterval(() => {
+                posY -= 2;
+                firework.style.top = `${posY}px`;
+                
+                if (posY < -20) {
+                    clearInterval(riseInterval);
+                    firework.remove();
+                }
+            }, 30);
+            
+            // 爆炸后移除烟花
+            setTimeout(() => {
+                clearInterval(riseInterval);
+                firework.remove();
+            }, 1200);
+        }
+        
+        // 初始化页面
+        function initPage() {
+            console.log("初始化春节倒计时...");
+            
+            // 立即更新一次倒计时
+            updateCountdown();
+            
+            // 清除已有的倒计时间隔（如果有）
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // 每秒钟更新一次倒计时
+            countdownInterval = setInterval(updateCountdown, 1000);
+            
+            console.log("倒计时已启动，每秒更新一次");
+            
+            // 每隔一段时间创建烟花效果
+            setInterval(createFirework, 800);
+            
+            // 初始创建一些烟花
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => createFirework(), i * 150);
+            }
+            
+            // 添加页面可见性监听，确保切换标签页后时间仍然正确
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    // 页面重新可见时，立即更新倒计时
+                    updateCountdown();
+                }
+            });
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', initPage);
+        
+        // 窗口大小变化时调整烟花位置
+        window.addEventListener('resize', function() {
+            // 移除所有烟花
+            document.querySelectorAll('.firework').forEach(firework => {
+                firework.remove();
+            });
+        });
+        
+        // 页面卸载前清理定时器
+        window.addEventListener('beforeunload', function() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+        });
+    </script>
+</body>
+</html>
