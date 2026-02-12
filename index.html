@@ -627,8 +627,8 @@
                     `下一个春节：<strong>${fmtDate(festival.date)}</strong>（农历${festival.lunar}·${festival.zodiac}）`;
 
                 // 当前时间
-                const timeStr = `当前时间：${now.getFullYear()}年${pad2(now.getMonth()+1)}月${pad2(now.getDate())}日 ${WEEKDAYS[now.getDay()]} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
-                document.getElementById('currentDateTime').textContent = timeStr;
+                // const timeStr = `当前时间：${now.getFullYear()}年${pad2(now.getMonth()+1)}月${pad2(now.getDate())}日 ${WEEKDAYS[now.getDay()]} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+                // document.getElementById('currentDateTime').textContent = timeStr;
 
                 // 页脚年份
                 document.getElementById('footerYear').textContent = now.getFullYear();
